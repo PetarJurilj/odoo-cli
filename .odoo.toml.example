@@ -1,0 +1,33 @@
+# .odoo.toml — Non-secret Odoo connection profiles.
+# Safe to commit. Keep credentials in .env (never commit that file).
+#
+# Resolution order (last wins):
+#   1. This file (profile section)
+#   2. .env  — shared credentials (ODOO_USER, ODOO_PASSWORD, …)
+#   3. .env  — profile-prefixed credentials (STAGING_ODOO_USER, …)
+#   4. Environment variables (same naming)
+#   5. CLI flags (--url, --db, …)
+
+[default]
+url = "https://myodoo.example.com"
+db = "mydb"
+version = 16
+
+[default.permissions]
+# Omit this block entirely to allow every command (developer default).
+# When present, only the listed commands are permitted.
+allow = ["search", "read", "fields", "models", "info"]
+
+[staging]
+url = "https://staging.example.com"
+db = "staging_db"
+version = 16
+# No [staging.permissions] → all commands allowed on staging
+
+[production]
+url = "https://prod.example.com"
+db = "prod_db"
+version = 17
+
+[production.permissions]
+allow = ["search", "read", "fields", "models", "info"]

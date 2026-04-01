@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "odoo-cli"
+version = "0.1.0"
+description = "Machine-readable CLI for interacting with Odoo ERP via RPC"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+    "OdooRPC>=0.9",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+odoo-cli = "odoo_cli.main:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/odoo_cli"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-mock>=3.12",
+    "pytest-cov>=5.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: tests that require a live Odoo instance",
+]
+addopts = "--cov=odoo_cli --cov-report=term-missing --cov-report=html"
+
+[tool.coverage.run]
+source = ["odoo_cli"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
