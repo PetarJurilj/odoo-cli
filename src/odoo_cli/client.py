@@ -1,8 +1,7 @@
 """Odoo RPC client factory.
 
-Protocol selection:
-  - Odoo 12–13: xmlrpc / xmlrpc+ssl
-  - Odoo 14+:   jsonrpc / jsonrpc+ssl
+Protocol selection: jsonrpc / jsonrpc+ssl (the only protocols odoorpc
+supports; all Odoo versions 12+ serve JSON-RPC).
 """
 
 from __future__ import annotations
@@ -61,9 +60,8 @@ def _create_client(config: dict) -> odoorpc.ODOO:
     if not user or not password:
         output.error("No credentials configured (user/password).", "AUTH_ERROR")
 
-    version = config.get("version", 16)
     timeout = config.get("timeout", 30)
-    base_protocol = "xmlrpc" if version <= 13 else "jsonrpc"
+    base_protocol = config.get("protocol") or "jsonrpc"
 
     host, port, use_ssl = _parse_host_port(url)
     protocol = f"{base_protocol}+ssl" if use_ssl else base_protocol

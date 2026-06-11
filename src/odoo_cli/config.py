@@ -147,6 +147,7 @@ def load_config(
         "password": password,
         "version": version,
         "timeout": timeout,
+        "protocol": override("protocol"),
         "permissions": permissions,  # None = all allowed
         "profile": profile,
         "config_dir": str(env_dir) if env_dir else None,
